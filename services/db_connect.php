@@ -26,49 +26,12 @@ try{
 
 }
 catch (PDOException $e) {
-    //if it off wake up db
-    $api_token= getenv('AIVEN_API_TOKEN');
-    $project= getenv('AIVEN_PROJECT_NAME');
-    $serviceName = "mysql-29bc9beb";
+    //record the error in render logs
+    error_log("Database connection failed: " . $e->getMessage());
 
-    if ($api_token && $project) { //check for good creds 
-        $url = "https://api.aiven.io/v1/project/$project/service/$serviceName";//get the url set up
-
-        //init request 
-        $ch = curl_init($url);
-
-        //config rules of the connection
-        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT"); //PUTS for changing something not getting
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true); // get the answer from avien back but dont display it save as var
-        
-        //pass the details
-        curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            "Authorization: aivenv1 $api_token", //passes token
-            "Content-Type: application/json" //hey this is a json
-        ]);
-
-        // power DB on
-        $payload = [
-            "powered" => true
-        ];
-        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
-
-        //clean up
-        $response = curl_exec($ch); //send msg
-        curl_close($ch); //shut down connection when done
-        
-        echo "<h2>System Action Notice:</h2>";
-        
-        //Debugging
-        //echo "<hr>";
-        //echo "<h3>Aiven API Response Server Feedback:</h3>";
-        //echo "<pre>" . htmlspecialchars($response) . "</pre>";
-        //exit();
-
-        //lt user know what is happening 
-        die("The database was asleep. We are waking it up for you! Please refresh this page in 2-3 minutes.");
-
-    }
+    //let the user know the database is unavailable
+    http_response_code(503);
+    die("The database is temporarily unavailable. Please try again later.");
 }
 
 ?>
