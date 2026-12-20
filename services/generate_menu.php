@@ -1,3 +1,5 @@
+<!--CITED https://ai.google.dev/gemini-api/docs/get-started-->
+
 <?php
 session_start();
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {

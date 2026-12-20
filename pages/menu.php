@@ -119,12 +119,11 @@ if ($week_start !== null) {
         <?php include '../includes/header.php'; ?>
 
         <div class="workspace-container">
-
             <div class="manage-workspace">
-
                 <h3>Generate Weekly Menu</h3>
 
                 <div class="recipient-actions-grid">
+                    <!-- generate menu button -->
                     <form action="../services/generate_menu.php" method="post">
                         <div class="form-options">
                             <label for="estimated_recipients">
@@ -147,6 +146,7 @@ if ($week_start !== null) {
                         </button>
                     </form>
 
+                    <!-- clear menu button -->
                     <?php if ($week_start !== null): ?>
                         <form action="../services/clear_menu.php" method="post">
                             <input
@@ -251,7 +251,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }
@@ -276,7 +276,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }
@@ -302,7 +302,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }
@@ -327,7 +327,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }
@@ -352,7 +352,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }
@@ -377,7 +377,7 @@ if ($week_start !== null) {
                                             "</td>";
                                     }
                                 } else {
-                                    // empty cells before a menu has been generated
+                                    // empty cells for before a menu has been generated
                                     for ($i = 0; $i < 5; $i++) {
                                         echo "<td></td>";
                                     }

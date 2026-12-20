@@ -93,7 +93,6 @@ if (!empty($week_start)) {
                                     <th>Item</th>
                                     <th>Needed</th>
                                     <th>Unit</th>
-                                    <th>In Stock</th>
                                 </tr>
                             </thead>
 
@@ -103,17 +102,11 @@ if (!empty($week_start)) {
                                         <td>
                                             <?php echo htmlspecialchars($item['shopping_item_name']); ?>
                                         </td>
-
                                         <td>
                                             <?php echo htmlspecialchars($item['needed_quant']); ?>
                                         </td>
-
                                         <td>
                                             <?php echo htmlspecialchars($item['unit']); ?>
-                                        </td>
-
-                                        <td>
-                                            <?php echo $item['in_stock'] ? 'Yes' : 'No'; ?>
                                         </td>
                                     </tr>
 
