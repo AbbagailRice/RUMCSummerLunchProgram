@@ -7,7 +7,7 @@ $username = getenv('DB_USER');
 $password = getenv('DB_PASS');
 
 //SSL certificate path
-$caPath = '/etc/secrets/isrgrootx1.pem';
+$caPath= __DIR__ . '/../isrgrootx1.pem';
 
 //check SSL certificate
 error_log("PHP version: " . PHP_VERSION);
