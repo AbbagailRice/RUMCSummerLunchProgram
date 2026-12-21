@@ -6,6 +6,20 @@ $dbname = getenv('DB_NAME');
 $username = getenv('DB_USER');
 $password = getenv('DB_PASS');
 
+//SSL certificate path
+$caPath = '/etc/secrets/isrgrootx1.pem';
+
+//check SSL certificate
+error_log("PHP version: " . PHP_VERSION);
+error_log("OpenSSL loaded: " . (extension_loaded('openssl') ? 'YES' : 'NO'));
+error_log("Certificate exists: " . (file_exists($caPath) ? 'YES' : 'NO'));
+error_log("Certificate readable: " . (is_readable($caPath) ? 'YES' : 'NO'));
+
+if (!is_readable($caPath)) {
+    http_response_code(503);
+    die("Database SSL configuration error.");
+}
+
 //try to connect normally (if DB isalready on)
 try{
     //dns string for the connection
