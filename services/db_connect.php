@@ -30,6 +30,8 @@ try{
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, //throw exceptions on errors
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC, //fetch associative arrays 
         PDO::ATTR_EMULATE_PREPARES => false, //use real prepared statements this is for the sql injecttion security
+        PDO::MYSQL_ATTR_SSL_CA => $caPath,
+        PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
     ];
 
     //create a new PDO instance
